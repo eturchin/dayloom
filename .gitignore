@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+.vs/
+.idea/
+.env
+*.user
+artifacts/
+TestResults/
+*.log

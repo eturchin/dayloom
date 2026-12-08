@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dayloom.Api/Dayloom.Api.csproj" />
+    <Project Path="src/Dayloom.Core/Dayloom.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Dayloom.Tests/Dayloom.Tests.csproj" />
+  </Folder>
+</Solution>
