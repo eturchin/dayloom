@@ -47,6 +47,11 @@ export default function App() {
   const [calendarMonth, setCalendarMonth] = useState<string | undefined>(date || undefined);
   const [profileOpen, setProfileOpen] = useState(false);
   const [active, setActive] = useState('dashboard');
+  const goToday = () => {
+    if (!profile.data) return;
+    setDate(profile.data.today);
+    setCalendarMonth(profile.data.today);
+  };
   useEffect(() => {
     if (!date && profile.data) setDate(profile.data.today);
   }, [profile.data, date]);
@@ -204,13 +209,7 @@ export default function App() {
                   </Tooltip>
                 </div>
                 {date !== profile.data.today && (
-                  <button
-                    className="text-button"
-                    onClick={() => {
-                      setDate(profile.data!.today);
-                      setCalendarMonth(profile.data!.today);
-                    }}
-                  >
+                  <button className="text-button" onClick={goToday}>
                     Вернуться к сегодня
                   </button>
                 )}
@@ -234,7 +233,7 @@ export default function App() {
                     <CalendarDays size={20} />
                     <h2 id="calendar-title">Календарь</h2>
                   </div>
-                  <button className="text-button" onClick={() => setDate(profile.data!.today)}>
+                  <button className="text-button" onClick={goToday}>
                     Сегодня
                   </button>
                 </div>
